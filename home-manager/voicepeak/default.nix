@@ -18,5 +18,16 @@ in
       runtimeInputs = [ vpsay ];
       text = ''exec vpsay -n "Miyamai Moca" "$@"'';
     })
+    # GUI を日本語入力（fcitx5 の XIM）付きで起動する。
+    # fcitx5 は GUI アプリなので、他の GUI アプリと同じく pacman で入れる（Nix の GUI アプリは NixOS 外で GL ドライバを見つけられない）。
+    (pkgs.writeShellApplication {
+      name = "vpgui";
+      runtimeInputs = [ pkgs.xorg.xprop pkgs.util-linux pkgs.coreutils pkgs.gnugrep ];
+      text = builtins.readFile ./vpgui.sh;
+    })
+    # アクセント候補を聞き比べて辞書登録する。
+    (pkgs.writers.writePython3Bin "vpaccent" {
+      flakeIgnore = [ "E501" "E203" ];
+    } (builtins.replaceStrings [ "@vpsay@" ] [ "${vpsay}/bin/vpsay" ] (builtins.readFile ./vpaccent.py)))
   ];
 }
