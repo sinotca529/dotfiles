@@ -24,8 +24,8 @@ cd ~/dotfiles
 # -b backup renames existing files (e.g. ~/.bashrc -> ~/.bashrc.backup).
 nix run home-manager -- switch -b backup --flake .
 
-# After that
-home-manager switch --flake ~/dotfiles
+# After that (~/.config/home-manager is linked to ~/dotfiles)
+home-manager switch
 ```
 
 Without `#name`, Home Manager picks `takumi@<hostname>` from `flake.nix`, or `takumi` if there is none.

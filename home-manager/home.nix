@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   home.username = "takumi";
@@ -17,6 +17,12 @@
 
   # home-manager コマンド自体も Home Manager で管理する。
   programs.home-manager.enable = true;
+
+  # home-manager コマンドは --flake を省くと ~/.config/home-manager/flake.nix を使う。
+  # ここを dotfiles へのリンクにして、`home-manager switch` だけで済むようにする。
+  # (初回だけは --flake ~/dotfiles を付けて switch する)
+  xdg.configFile."home-manager".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles";
 
   # switch のたびに未読ニュースの件数を表示しない。
   # 重要な変更(オプションの改名・廃止)はビルド時の警告で分かる。
