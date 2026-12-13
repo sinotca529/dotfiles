@@ -16,7 +16,6 @@ $git_metrics\
 $git_status\
 $hg_branch\
 $pijul_channel\
-$docker_context\
 $nix_shell\
 $guix_shell\
 $memory_usage\
@@ -25,7 +24,7 @@ $gcloud\
 $openstack\
 $azure\
 $env_var\
-$custom\
+$shell\
 $sudo\
 $status\
 $cmd_duration\
@@ -34,7 +33,6 @@ $jobs\
 $time\
 $os\
 $container\
-$shell\
 $character
 """
 
@@ -74,6 +72,10 @@ symbol = ' '
 [git_status]
 disabled = true
 
-[custom.shell]
-command = "sh -c 'ps -p $PPID -o comm='"
-when = true
+# カレントディレクトリを走査するモジュール(docker_context や custom)は使わない。
+# /mnt/c などの遅い場所で "Scanning current directory timed out" の警告が出るため。
+[shell]
+disabled = false
+style = 'bold green'
+fish_indicator = 'fish'
+bash_indicator = 'bash'
