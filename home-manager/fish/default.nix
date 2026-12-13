@@ -23,8 +23,12 @@
     functions = {
       fish_greeting = "";
       fish_title = "";
+      # WSL は起動時に、systemd のユーザーセッション用の見えないログインシェル
+      # (login -f、TERM=dumb)も立ち上げる。そこから tmux サーバが起動すると、
+      # サーバの PATH に Windows 側が入らず win32yank.exe などが見つからなくなる。
+      # https://github.com/microsoft/WSL/blob/master/doc/docs/technical-documentation/systemd.md
       activate_tmux = ''
-        if test -z "$TMUX$ZELLIJ$VIM"
+        if test -z "$TMUX$ZELLIJ$VIM" -a "$TERM" != dumb
           if test -n "$(tmux list-sessions 2>/dev/null | grep -v attached)"
             tmux -u a
           else
