@@ -57,14 +57,6 @@ vim.api.nvim_create_autocmd({ 'BufWritePre' }, {
         vim.api.nvim_exec2([[:%s/\s\+$//ge]], {})
     end,
 })
--- 外部(隣の pane の Claude Code など)で書き換えられたファイルを読み直す。
--- tmux の focus-events on と組み合わせて、pane を移ったときに反映される。
-vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold' }, {
-    callback = function()
-        -- コマンドラインウィンドウ(q:)では checktime がエラーになる
-        if vim.fn.getcmdwintype() == '' then vim.cmd.checktime() end
-    end,
-})
 vim.api.nvim_create_autocmd({ 'VimEnter' }, {
     pattern = { '*' },
     callback = function() vim.cmd.cle() end,
@@ -107,8 +99,7 @@ vim.g.loaded_spellfile_plugin   = 1 -- spell files
 vim.g.loaded_gzip               = 1
 vim.g.loaded_tar                = 1
 vim.g.loaded_tarPlugin          = 1
-vim.g.loaded_zip                = 1
-vim.g.loaded_zipPlugin          = 1
+vim.g.loaded_nvim_zip_plugin    = 1
 
 vim.g.loaded_sql_completion     = 1 -- sql omni completion
 vim.g.loaded_tutor_mode_plugin  = 1 -- tutor
